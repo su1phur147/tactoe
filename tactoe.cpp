@@ -1,31 +1,136 @@
 #include "tactoe.h"
 #include <raylib.h>
-#include <cmath>
 #include <string>
 #include <iostream>
+
 GameStatus Tactoe::winningCheck()
 {
     TraceLog(LOG_INFO, "Checking");
-    for (std::map<ChessPosition, ChessType>::iterator c = chessMap.begin(); c != chessMap.end(); ++c)
+    /*for (int i = 0; i < CHESS_MAP_SIZE; i++)
     {
-        ChessPosition cp = c->first;
-        int line_sum{chessMap[cp]};
-        
-        
-
-        TraceLog(LOG_INFO, std::to_string(line_sum).c_str());
-
-        if (line_sum == 5)
+        for (int j = 0; j < CHESS_MAP_SIZE; j++)
         {
-            return BLACK_WIN;
-        }
-        if (line_sum == 10)
-        {
-            return WHITE_WIN;
-        }
+            if (chessMap[i][j] == EMPTY)
+            {
+                continue;
+            }
+            std::string loginfo = std::to_string(i) + "," + std::to_string(j) + ":" + std::to_string(line_sum);
+            TraceLog(LOG_INFO, loginfo.c_str());
 
-        return NO_WINNER;
+            return NO_WINNER;
+        }
+    }*/
+
+    int line_sum{0};
+
+    for (size_t k = 0; k < CHESS_MAP_SIZE - 4; k++)
+    {
+        for (size_t l = 0; l < CHESS_MAP_SIZE - 4; l++)
+        {
+            if (chessMap[k][l] == EMPTY)
+            {
+                continue;
+            }
+            for (size_t num = 0; num < 5; num++)
+            {
+                line_sum += chessMap[k + num][l + num];
+            }
+
+            if (line_sum == 5)
+            {
+                return BLACK_WIN;
+            }
+            if (line_sum == 10)
+            {
+                return WHITE_WIN;
+            }
+            std::string loginfo = std::to_string(k) + "," + std::to_string(l) + ":" + std::to_string(line_sum);
+            TraceLog(LOG_INFO, loginfo.c_str());
+            line_sum = 0;
+        }
     }
+
+    for (size_t k = 0; k < CHESS_MAP_SIZE; k++)
+    {
+        for (size_t l = 0; l < CHESS_MAP_SIZE - 4; l++)
+        {
+            if (chessMap[k][l] == EMPTY)
+            {
+                continue;
+            }
+            for (size_t num = 0; num < 5; num++)
+            {
+                line_sum += chessMap[k][l + num];
+            }
+
+            if (line_sum == 5)
+            {
+                return BLACK_WIN;
+            }
+            if (line_sum == 10)
+            {
+                return WHITE_WIN;
+            }
+            std::string loginfo = std::to_string(k) + "," + std::to_string(l) + ":" + std::to_string(line_sum);
+            TraceLog(LOG_INFO, loginfo.c_str());
+            line_sum = 0;
+        }
+    }
+
+    for (size_t k = 4; k < CHESS_MAP_SIZE; k++)
+    {
+        for (size_t l = 0; l < CHESS_MAP_SIZE - 4; l++)
+        {
+            if (chessMap[k][l] == EMPTY)
+            {
+                continue;
+            }
+            for (size_t num = 0; num < 5; num++)
+            {
+                line_sum += chessMap[k - num][l + num];
+            }
+
+            if (line_sum == 5)
+            {
+                return BLACK_WIN;
+            }
+            if (line_sum == 10)
+            {
+                return WHITE_WIN;
+            }
+            std::string loginfo = std::to_string(k) + "," + std::to_string(l) + ":" + std::to_string(line_sum);
+            TraceLog(LOG_INFO, loginfo.c_str());
+            line_sum = 0;
+        }
+    }
+
+    for (size_t k = 0; k < CHESS_MAP_SIZE - 4; k++)
+    {
+        for (size_t l = 0; l < CHESS_MAP_SIZE; l++)
+        {
+            if (chessMap[k][l] == EMPTY)
+            {
+                continue;
+            }
+            for (size_t num = 0; num < 5; num++)
+            {
+                line_sum += chessMap[k + num][l];
+            }
+
+            if (line_sum == 5)
+            {
+                return BLACK_WIN;
+            }
+            if (line_sum == 10)
+            {
+                return WHITE_WIN;
+            }
+            std::string loginfo = std::to_string(k) + "," + std::to_string(l) + ":" + std::to_string(line_sum);
+            TraceLog(LOG_INFO, loginfo.c_str());
+            line_sum = 0;
+        }
+    }
+
     return NO_WINNER;
 }
 
@@ -64,20 +169,28 @@ void DrawChessMap(Tactoe &game)
                 GetColor(0x000000FF));
         }
     }
-    for (auto c : game.chessMap)
+    for (int i = 0; i < CHESS_MAP_SIZE; i++)
     {
-        DrawChess(c.first, c.second);
+        for (int j = 0; j < CHESS_MAP_SIZE; j++)
+        {
+            DrawChess({i, j}, game.chessMap[i][j]);
+        }
     }
 }
 
 void Tactoe::chessSet(ChessPosition cp, ChessType ct)
 {
-    chessMap.insert({cp, ct});
+    chessMap[cp.x][cp.y] = ct;
     DrawChess(cp, ct);
 }
 
 void DrawChess(ChessPosition cp, ChessType ct)
 {
+    if (ct == EMPTY)
+    {
+        return;
+    }
+
     DrawCircle(
         CHESS_MAP_X + cp.x * CHESS_SIZE + CHESS_SIZE / 2,
         CHESS_MAP_Y + cp.y * CHESS_SIZE + CHESS_SIZE / 2,
@@ -110,12 +223,7 @@ int MathClamp(int n, int min, int max)
 
 ChessType Tactoe::GetChess(ChessPosition cp)
 {
-    std::map<ChessPosition, ChessType>::iterator iter;
-    iter = chessMap.find(cp);
-    if (iter == chessMap.end())
-    {
-        return EMPTY;
-    }
-    else
-        return iter->second;
+    std::string info = "GetChess: " + std::to_string(cp.x) + "," + std::to_string(cp.y) + ":" + std::to_string(chessMap[cp.x][cp.y]);
+    TraceLog(LOG_INFO, info.c_str());
+    return chessMap[cp.x][cp.y];
 }

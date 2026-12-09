@@ -1,0 +1,25 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "MinGW-w64 x64 (raylib)",
+            "compilerPath": "D:/mingw/mingw64/bin/g++.exe",
+            "intelliSenseMode": "windows-gcc-x64",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "includePath": [
+                "${workspaceFolder}/raylib/include",
+                "${workspaceFolder}"
+            ],
+            "defines": [],
+            "compilerArgs": [],
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/raylib/include",
+                    "${workspaceFolder}"
+                ],
+                "limitSymbolsToIncludedHeaders": true
+            }
+        }
+    ]
+}

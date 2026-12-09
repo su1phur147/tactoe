@@ -1,0 +1,22 @@
+{
+    "files.associations": {
+        "*.h": "cpp",
+        "*.hpp": "cpp"
+    },
+    "C_Cpp.default.compilerPath": "D:/mingw/mingw64/bin/g++.exe",
+    "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/raylib/include",
+        "${workspaceFolder}"
+    ],
+    "C_Cpp.errorSquiggles": "enabled",
+    "C_Cpp.intelliSenseEngine": "default",
+    "search.exclude": {
+        "build": true
+    },
+    "files.watcherExclude": {
+        "**/build/**": true
+    },
+    "makefile.configureOnOpen": false
+}

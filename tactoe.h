@@ -1,4 +1,5 @@
-#include <map>
+#ifndef FRONTEND_H
+#define FRONTEND_H
 
 constexpr int CHESS_MAP_SIZE = 9;
 constexpr int CHESS_SIZE = 60;
@@ -24,25 +25,28 @@ struct ChessPosition
     int x;
     int y;
 
-    ChessPosition operator+(ChessPosition other)
+    ChessPosition operator+(ChessPosition &other)
     {
-        return {
-            x = x + other.x,
-            y = y + other.y};
+        ChessPosition c;
+        c.x = x + other.x;
+        c.y = y + other.y;
+        return c;
     }
 
-    ChessPosition operator-(ChessPosition other)
+    ChessPosition operator-(ChessPosition &other)
     {
-        return {
-            x = x - other.x,
-            y = y - other.y};
+        ChessPosition c;
+        c.x = x - other.x;
+        c.y = y - other.y;
+        return c;
     }
 
     ChessPosition operator*(int factor)
     {
-        return {
-            x = x * factor,
-            y = y * factor};
+        ChessPosition c;
+        c.x = x * factor;
+        c.y = y * factor;
+        return c;
     }
 
     bool operator<(const ChessPosition &other) const
@@ -55,6 +59,12 @@ struct ChessPosition
         x = _x;
         y = _y;
     }
+
+    ChessPosition()
+    {
+        x = 0;
+        y = 0;
+    }
 };
 
 class Tactoe
@@ -64,7 +74,7 @@ private:
 
 public:
     GameStatus winningCheck();
-    std::map<ChessPosition, ChessType> chessMap;
+    ChessType chessMap[CHESS_MAP_SIZE][CHESS_MAP_SIZE] {EMPTY};
     void chessSet(ChessPosition cp, ChessType ct);
     ChessType GetChess(ChessPosition cp);
     Tactoe(/* args */);
@@ -75,3 +85,5 @@ int MathClamp(int n, int min, int max);
 void DrawChessMap(Tactoe& game);
 void DrawChess(ChessPosition cp, ChessType ct);
 ChessPosition GetMouseDecide();
+
+#endif

@@ -1,0 +1,81 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build (debug)",
+            "detail": "使用 Makefile 构建 Debug 版本: build/debug/tactoe.exe",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": ["-j"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "build (release)",
+            "detail": "使用 Makefile 构建 Release 版本: build/release/tactoe.exe（无控制台窗口）",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": ["-j", "BUILD=release"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "run",
+            "detail": "构建 Debug 版本并运行",
+            "type": "process",
+            "command": "${workspaceFolder}/build/debug/tactoe.exe",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "build (debug)",
+            "problemMatcher": []
+        },
+        {
+            "label": "run (release)",
+            "detail": "构建 Release 版本并运行",
+            "type": "process",
+            "command": "${workspaceFolder}/build/release/tactoe.exe",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "build (release)",
+            "problemMatcher": []
+        },
+        {
+            "label": "clean",
+            "detail": "清理 build/debug 与 build/release 构建产物",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": ["clean"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "rebuild (debug)",
+            "detail": "先 clean 再完整构建 Debug 版本",
+            "dependsOrder": "sequence",
+            "dependsOn": ["clean", "build (debug)"]
+        }
+    ]
+}
